@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cravo Burger - القائمة الاحترافية</title>
+    
+    <style>
+        /* -------------------------------------- */
+        /* الأنماط العامة والخلفية */
+        /* -------------------------------------- */
+        
+        body {
+            /* صورة الخلفية */
+            background-image: url('https://i.postimg.cc/VkxwPwWh/Ss.jpg');
+            background-size: cover; 
+            background-attachment: fixed; 
+            font-family: 'Tahoma', Arial, sans-serif; 
+            margin: 0;
+            padding: 0;
+            color: #f7f7f7; 
+            text-align: right;
+            direction: rtl; 
+        }
+
+        .menu-container {
+            max-width: 700px; 
+            margin: 40px auto; 
+            padding: 30px 20px; 
+            background-color: rgba(0, 0, 0, 0.9); 
+            border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8); 
+        }
+
+        /* -------------------------------------- */
+        /* أنماط الشعار والعنوان */
+        /* -------------------------------------- */
+
+        .logo-header {
+            text-align: center; 
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #ff4500; 
+        }
+
+        .logo {
+            width: 150px; 
+            height: auto;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 4px solid #f7f7f7; 
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.7); 
+        }
+
+        h1 {
+            color: #ff4500; 
+            font-size: 2.5em;
+            margin: 0;
+            letter-spacing: 2px; 
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 1);
+        }
+
+        .menu-container > p {
+            text-align: center;
+            font-size: 1.1em;
+            color: #aaa;
+            margin-top: -15px;
+        }
+
+        /* -------------------------------------- */
+        /* أنماط الأقسام والعناوين الجديدة والمحسنة (التعديل هنا) */
+        /* -------------------------------------- */
+
+        .menu-category {
+            margin-bottom: 35px;
+            padding: 10px 0;
+        }
+
+        .menu-category h2 {
+            display: block; 
+            text-align: center; /* توسيط العنوان داخل الشريط */
+            
+            color: #f7f7f7; 
+            font-size: 2em;
+            padding: 10px 0;
+            margin-bottom: 25px;
+            
+            /* تصميم الشريط البرتقالي البارز */
+            background-color: rgba(255, 69, 0, 0.2); 
+            border: 1px solid #ff4500; 
+            border-radius: 8px; 
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.4); 
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        /* -------------------------------------- */
+        /* تنسيق الأصناف والصور */
+        /* -------------------------------------- */
+        
+        .menu-list {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 10px; 
+        }
+
+        .menu-item {
+            display: flex; 
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer; 
+            padding: 10px;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+            transition: background-color 0.2s;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .item-content {
+            display: flex; 
+            align-items: center;
+            flex-grow: 1;
+            padding-left: 10px;
+        }
+
+        .item-image {
+            width: 60px; 
+            height: 60px;
+            object-fit: cover; 
+            border-radius: 8px;
+            margin-left: 15px; 
+            border: 2px solid #ff4500;
+        }
+
+        .item-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.2s;
+            line-height: 1.5;
+        }
+        
+        .menu-item:hover .item-name {
+            color: #ff4500; 
+        }
+
+        .item-price {
+            color: #25D366; 
+            font-weight: bold;
+            font-size: 1.3em; 
+            white-space: nowrap;
+        }
+        
+        /* -------------------------------------- */
+        /* أنماط سلة التسوق ونموذج التوصيل */
+        /* -------------------------------------- */
+        
+        #order-summary-grid {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        @media (min-width: 600px) {
+            #order-summary-grid {
+                grid-template-columns: 1.2fr 1fr; 
+            }
+        }
+        
+        #cart {
+            order: 2; 
+            border: 2px solid #ff4500;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.08);
+            height: fit-content; 
+        }
+        
+        .order-form-container {
+            order: 1; 
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #cart h2, .order-form-container h2 {
+            text-align: center;
+            color: #ff4500;
+            border-bottom: 2px solid #ff4500;
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.8em;
+        }
+
+        #total-price {
+            font-size: 1.7em;
+            font-weight: bold;
+            color: #25D366; 
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px dashed #ff4500;
+            margin-top: 10px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="tel"],
+        .form-group textarea {
+            width: 95%; 
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.9); 
+            color: #333; 
+            font-size: 1em;
+            box-sizing: border-box; 
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #25D366; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+
+        <header class="logo-header">
+            <img src="https://i.postimg.cc/T3TpbrDC/Screenshot-2025-11-28-194058.png" alt="شعار Cravo Burger" class="logo">
+            <h1>قائمة طعام Cravo Burger</h1>
+            <p>انقر على أي صنف لإضافته إلى سلة التسوق!</p>
+        </header>
+
+        <section class="menu-category">
+            <h2>🍔 سندويشات ساخنة</h2>
+            <div class="menu-list">
+                <div class="menu-item" onclick="addItemToCart('برجر دجاج', 15)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/J0BTCscF/Daaboul-cheese-burger.jpg" alt="برجر دجاج" class="item-image">
+                        <span class="item-name">برجر دجاج</span>
+                    </div>
+                    <span class="item-price">15 ₪</span>
+                </div>
+                <div class="menu-item" onclick="addItemToCart('برجر لحمة', 15)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/tRKbZPfH/Fresh-Burger.jpg" alt="برجر لحمة" class="item-image">
+                        <span class="item-name">برجر لحمة</span>
+                    </div>
+                    <span class="item-price">15 ₪</span>
+                </div>
+                <div class="menu-item" onclick="addItemToCart('برجر دبل', 30)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/SxqpV4kf/Wood-ribs-Restaurant-at-Riyadh-woodribs.jpg" alt="برجر دبل" class="item-image">
+                        <span class="item-name">برجر دبل</span>
+                    </div>
+                    <span class="item-price">30 ₪</span>
+                </div>
+                <div class="menu-item" onclick="addItemToCart('نقانق بالخضار', 10)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/SKxbFGXr/sandwich.jpg" alt="نقانق بلخضار" class="item-image">
+                        <span class="item-name">نقانق بالخضار</span>
+                    </div>
+                    <span class="item-price">10 ₪</span>
+                </div>
+                <div class="menu-item" onclick="addItemToCart('سوبر', 8)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/T3TpbrDC/Screenshot-2025-11-28-194058.png" alt="سوبر" class="item-image">
+                        <span class="item-name">سوبر</span>
+                    </div>
+                    <span class="item-price">8 ₪</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-category">
+            <h2>🥗 بقوليات</h2>
+            <div class="menu-list">
+                <div class="menu-item" onclick="addItemToCart('صحن حمص', 7)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/85F8sPmD/shn-hms.jpg" alt="صحن حمص" class="item-image">
+                        <span class="item-name">صحن حمص</span>
+                    </div>
+                    <span class="item-price">7 ₪</span>
+                </div>
+                <div class="menu-item" onclick="addItemToCart('صحن سلطة', 7)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/C1938Tcf/download.jpg" alt="صحن سلطة" class="item-image">
+                        <span class="item-name">صحن سلطة</span>
+                    </div>
+                    <span class="item-price">7 ₪</span>
+                </div>
+                <div class="menu-item" onclick="addItemToCart('صحن بطاطا', 7)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/T1mZq7sH/download-(1).jpg" alt="صحن بطاطا" class="item-image">
+                        <span class="item-name">صحن بطاطا</span>
+                    </div>
+                    <span class="item-price">7 ₪</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-category">
+            <h2>🥤 مشروبات</h2>
+            <div class="menu-list">
+                <div class="menu-item" onclick="addItemToCart('كولا', 3)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/sfhdrx2P/Coca-Cola-Katrin-Leo-Pako.jpg" alt="كولا" class="item-image">
+                        <span class="item-name">كولا</span>
+                    </div>
+                    <span class="item-price">3 ₪</span>
+                </div>
+                <div class="menu-item" onclick="addItemToCart('عصير', 3)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/Ghn0hR8c/download-(2).jpg" alt="عصير" class="item-image">
+                        <span class="item-name">عصير</span>
+                    </div>
+                    <span class="item-price">3 ₪</span>
+                </div>
+                <div class="menu-item" onclick="addItemToCart('ماء (مي)', 3)">
+                    <div class="item-content">
+                        <img src="https://i.postimg.cc/T3TpbrDC/Screenshot-2025-11-28-194058.png" alt="ماء" class="item-image">
+                        <span class="item-name">ماء (مي)</span>
+                    </div>
+                    <span class="item-price">3 ₪</span>
+                </div>
+            </div>
+        </section>
+        
+        <div id="order-summary-grid">
+            
+            <section class="order-form-container">
+                <h2>📝 بيانات التوصيل</h2>
+
+                <form id="whatsappOrderForm">
+                    <div class="form-group">
+                        <label for="customerName">الاسم الكامل:</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">رقم الهاتف (للتواصل):</label>
+                        <input type="tel" id="customerPhone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerAddress">العنوان:</label>
+                        <input type="text" id="customerAddress" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderNotes">تفاصيل إضافية على الطلب:</label>
+                        <textarea id="orderNotes" rows="3" placeholder="ملاحظات حول التوصيل، تغييرات في الوجبات..."></textarea>
+                    </div>
+                    
+                    <button type="button" onclick="sendOrderToWhatsApp()">
+                        إرسال الطلب النهائي عبر واتساب
+                    </button>
+                </form>
+            </section>
+
+            <section id="cart">
+                <h2>🛒 سلة التسوق</h2>
+                <ul id="cart-items">
+                    </ul>
+                <div id="total-price">
+                    المجموع الكلي: 0 ₪
+                </div>
+            </section>
+        </div>
+        </div>
+    
+    <script>
+        let cart = [];
+
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totalPriceDisplay = document.getElementById('total-price');
+            let total = 0;
+            
+            cartItemsContainer.innerHTML = ''; 
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <span>
+                        ${item.quantity} x ${item.name} 
+                        <span style="color: #ff4500;">(${itemTotal} ₪)</span>
+                    </span>
+                    <button class="remove-btn" onclick="removeItemFromCart(${index})">إزالة</button>
+                `;
+                cartItemsContainer.appendChild(listItem);
+            });
+
+            totalPriceDisplay.textContent = `المجموع الكلي: ${total} ₪`;
+        }
+
+        function addItemToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            
+            updateCartDisplay();
+        }
+
+        function removeItemFromCart(index) {
+            const item = cart[index];
+            
+            if (item.quantity > 1) {
+                item.quantity -= 1;
+            } else {
+                cart.splice(index, 1);
+            }
+            
+            updateCartDisplay();
+        }
+
+        function sendOrderToWhatsApp() {
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            const notes = document.getElementById('orderNotes').value;
+            
+            if (cart.length === 0) {
+                alert('الرجاء اختيار الأصناف قبل إرسال الطلب.');
+                return;
+            }
+            if (!name || !phone || !address) {
+                alert('الرجاء تعبئة الاسم ورقم الهاتف والعنوان لإتمام الطلب.');
+                return;
+            }
+
+            const whatsappNumber = '972595534438'; 
+            
+            let message = `*طلب جديد من Cravo Burger*\n\n`;
+            message += `*==============================*\n`;
+            message += `*بيانات العميل:*\n`;
+            message += `الاسم: ${name}\n`;
+            message += `رقم الهاتف: ${phone}\n`;
+            message += `العنوان: ${address}\n`;
+            message += `*==============================*\n`;
+            
+            message += `*تفاصيل الأصناف المطلوبة:*\n`;
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `${item.quantity} x ${item.name} (${itemTotal} ₪)\n`;
+            });
+            
+            message += `*------------------------------*\n`;
+            message += `*المجموع الإجمالي: ${total} ₪*\n`;
+            message += `*==============================*\n`;
+
+            if (notes.trim() !== '') {
+                message += `*ملاحظات إضافية على الطلب:*\n${notes}\n`;
+            }
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+
+</body>
+</html>
